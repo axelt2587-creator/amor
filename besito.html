@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Te amo mucho, Gugu</title>
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#ff6b81}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#061022 0%, #08172b 60%, #071026 100%);color:#e6eef8}
+    .wrap{min-height:100%;display:grid;place-items:center;padding:32px}
+    .card{width:100%;max-width:760px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    /* subtle star-field */
+    .stars{position:absolute;inset:0;background-image:radial-gradient(white 0.8px, transparent 0.8px), radial-gradient(white 0.6px, transparent 0.6px);background-position:10px 20px, 60px 80px;background-size:180px 180px, 260px 260px;opacity:0.07;pointer-events:none}
+    h1{margin:0 0 18px;font-size:20px}
+    .center{display:flex;align-items:center;justify-content:center;gap:18px}
+    button#press{background:linear-gradient(90deg,#ff9aa2,#ff6b81);border:0;padding:16px 28px;border-radius:12px;font-size:18px;color:white;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,129,0.18);transition:transform .15s ease}
+    button#press:active{transform:scale(.98)}
+    .message{margin-top:18px;font-size:18px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+    .message.show{opacity:1;transform:none}
+    .heart{display:inline-block;margin-left:8px;transform-origin:center;animation:pop 1s ease}</style>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const btn = document.getElementById('press');
+      const msg = document.getElementById('message');
+      btn.addEventListener('click',()=>{
+        // change button text briefly
+        btn.disabled = true;
+        btn.textContent = '...';
+        setTimeout(()=>{
+          // show the message
+          msg.classList.add('show');
+          btn.style.display = 'none';
+          // small heart pop
+          const heart = document.querySelector('.heart');
+          heart.animate([
+            {transform: 'scale(0.6)', opacity:0},
+            {transform: 'scale(1.15)', opacity:1},
+            {transform: 'scale(1)', opacity:1}
+          ],{duration:700,easing:'cubic-bezier(.2,.9,.2,1)'});
+        },550);
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="stars" aria-hidden="true"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <h1>Un pequeño detalle para ti</h1>
+        <div class="center">
+          <button id="press">presiona</button>
+        </div>
+      </div>
+
+      <div id="message" class="message" aria-live="polite">
+        <p style="margin:0 0 8px">No sabía que es día de las flores amarillas, pero esta es una promesa: que siempre que pueda te daré flores.</p>
+        <p style="margin:0 0 6px">Te amo mucho mi pequeña <strong>gugu</strong>, eres el amor de mi vida, meow.</p>
+        <p style="margin:0 0 0">Besito <span class="heart" aria-hidden="true">💖</span> <span aria-hidden="true">🌌</span></p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
